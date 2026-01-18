@@ -1,0 +1,62 @@
+syntax = "proto3";
+package llm_bridge;
+
+service ModelService {
+  rpc ChatStream (stream ChatRequest) returns (stream ChatResponse);
+  rpc UpdateConfig (ConfigPayload) returns (StatusResponse);
+  
+  rpc StreamMetrics (Empty) returns (stream MetricPacket);
+  
+  rpc GetConfigSchema (Empty) returns (SchemaResponse);
+}
+
+message ChatRequest {
+  string prompt = 1;
+  map<string, double> temp_overrides = 2;
+}
+
+message ChatResponse {
+  string token = 1;
+  bool is_finished = 2;
+}
+
+message ConfigPayload {
+  string json_config = 1;
+}
+
+message StatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message Empty {}
+
+// --- Dynamic Schema ---
+message ParameterDefinition {
+  string name = 1;
+  string label = 2;
+  string widget_type = 3;
+  double min = 4;
+  double max = 5;
+  double step = 6;
+  double float_value = 7;
+  bool bool_value = 8;
+  string string_value = 9;
+}
+
+message SchemaResponse {
+  repeated ParameterDefinition parameters = 1;
+}
+
+// --- Dynamic Metrics ---
+message MetricValue {
+  string name = 1;
+  oneof value {
+    double float_val = 2;
+    string string_val = 3;
+  }
+}
+
+message MetricPacket {
+  repeated MetricValue metrics = 1;
+}

@@ -1,0 +1,54 @@
+# --- Rust ---
+/target
+/debug
+/release
+Cargo.lock
+**/*.rs.bk
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+
+# --- Machine Learning & Big Files ---
+# Ignore model weights to prevent repo bloat
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.h5
+*.ckpt
+
+# Ignore datasets and local data
+datasets/
+data/
+
+# Ignore Weights & Biases logs (common in research)
+wandb/
+
+# --- Protobuf Generated Files (Optional) ---
+# Uncomment these if you prefer to build protos on every clone
+# *_pb2.py
+# *_pb2.pyi
+# *_pb2_grpc.py
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- Environment Variables ---
+.env
+.env.local
